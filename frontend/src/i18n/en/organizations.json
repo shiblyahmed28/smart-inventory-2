@@ -1,0 +1,61 @@
+{
+  "title": "Organization",
+  "note": "Profile and branding of the organization you are working in.",
+  "code": "Code",
+  "nameEn": "Name (English)",
+  "nameBn": "Name (Bangla)",
+  "legalName": "Legal name",
+  "defaultLanguage": "Default language",
+  "currency": "Base currency",
+  "fiscalStart": "Fiscal year starts in month",
+  "timezone": "Time zone",
+  "branding": "Branding",
+  "logo": {
+    "title": "Logo",
+    "alt": "Organization logo",
+    "none": "No logo yet. The product mark is shown.",
+    "choose": "Upload a logo",
+    "remove": "Remove logo",
+    "hint": "PNG, JPEG or WebP. A square image looks best in the sidebar."
+  },
+  "brandColor": "Brand colour",
+  "brandHint": "Replaces the primary colour for everyone. It needs a contrast of at least 4.5:1 against white.",
+  "contrast": "Contrast against white: {{ratio}}:1",
+  "saved": "Saved.",
+  "readOnly": "You can read this page; changing it needs the organization manager permission.",
+  "errorTitle": "Could not load the organization",
+  "errorText": "The server did not answer. Check your connection and try again.",
+  "units": {
+    "title": "Organization units",
+    "note": "Divisions, departments, offices and depots. Stock owners and approvers are placed in this tree.",
+    "addRoot": "Add top-level unit",
+    "addChild": "Add unit below selected",
+    "code": "Code",
+    "type": "Type",
+    "status": "Status",
+    "parent": "Parent unit",
+    "move": "Move",
+    "moveNote": "Leave empty to make it a top-level unit. A unit cannot go under itself.",
+    "showInactive": "Show inactive units",
+    "emptyTitle": "No organization units yet",
+    "emptyText": "Add the head office first, then its divisions and departments.",
+    "pickTitle": "Select a unit",
+    "pickText": "Choose a unit in the tree to see its details.",
+    "errorTitle": "Could not load the units",
+    "errorText": "The server did not answer. Check your connection and try again.",
+    "dialog": {
+      "create": "New organization unit",
+      "edit": "Edit organization unit",
+      "move": "Move organization unit"
+    },
+    "types": {
+      "HQ": "Head office",
+      "DIVISION": "Division",
+      "DEPARTMENT": "Department",
+      "ZONE": "Zone / region",
+      "WORKSHOP": "Workshop",
+      "DEPOT": "Depot",
+      "OFFICE": "Office"
+    }
+  }
+}

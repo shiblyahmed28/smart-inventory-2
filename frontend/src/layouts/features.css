@@ -1,0 +1,805 @@
+/* Shared layout helpers for the feature screens. Colours come only from the theme variables (docs/mockup/README.md). */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.section-title {
+  font-size: 16px;
+  margin: 16px 0 8px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
+.form-grid label {
+  display: grid;
+  gap: 4px;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr);
+  gap: 16px;
+  align-items: start;
+}
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.card-head h2 {
+  font-size: 16px;
+  margin: 0;
+}
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.data-table-tools {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+.column-chooser {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  box-shadow: var(--shadow-card);
+}
+.role-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.role-item {
+  width: 100%;
+  display: grid;
+  gap: 2px;
+  text-align: start;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+.role-item:hover,
+.role-item[aria-current='true'] {
+  background: var(--color-primary-soft);
+  border-color: var(--color-border);
+}
+.perm-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.perm-group {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  margin: 0;
+  min-width: 0;
+}
+.perm-group legend {
+  font-weight: 600;
+  padding: 0 6px;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+.chip {
+  margin: 0;
+}
+@media (max-width: 900px) {
+  .split,
+  .perm-groups,
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Phase 2 screens: audit, settings, notifications */
+.load-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+.clip {
+  display: inline-block;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.break {
+  overflow-wrap: anywhere;
+}
+.preline {
+  white-space: pre-line;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.diff {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+  min-width: 200px;
+  max-width: 420px;
+  overflow-wrap: anywhere;
+}
+.diff del {
+  color: var(--color-muted);
+}
+.diff ins {
+  text-decoration: none;
+}
+.detail-extras {
+  margin-top: 16px;
+}
+.settings-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.settings-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+.settings-nav a {
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+.settings-nav a:hover,
+.settings-nav a.active {
+  background: var(--color-primary-soft);
+}
+.settings-body {
+  min-width: 0;
+}
+.setting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.setting:last-child {
+  border-bottom: 0;
+}
+.setting-source {
+  font-size: 12px;
+  color: var(--color-muted);
+  margin-top: 4px;
+}
+.setting > div,
+.setting-input > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.setting-input {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  align-content: start;
+}
+.setting-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+}
+.setting-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.field {
+  display: grid;
+  gap: 4px;
+}
+.notification-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.notification {
+  width: 100%;
+  display: grid;
+  gap: 2px;
+  text-align: start;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  font: inherit;
+}
+.notification:hover {
+  background: var(--color-primary-soft);
+}
+.notification.unread {
+  background: var(--color-surface-2);
+}
+.notification.unread .notification-title {
+  font-weight: 600;
+}
+.notification-body {
+  font-size: 13px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.drawer-footer {
+  text-align: center;
+  margin-top: 16px;
+}
+@media (max-width: 900px) {
+  .settings-layout,
+  .setting {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .setting-input-row {
+    justify-content: flex-start;
+  }
+}
+.logo-image {
+  object-fit: contain;
+  background: var(--color-surface);
+}
+.logo-preview {
+  display: block;
+  max-width: 160px;
+  max-height: 80px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+/* Phase 3 screens: master data and the setup checklist */
+.item-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-size: 15px;
+  margin: 16px 0 8px;
+}
+.setup-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.setup-list li {
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 12px;
+}
+.setup-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Phase 3: Excel import wizard */
+.import-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.import-options label:not(.ant-radio-wrapper) {
+  display: inline-block;
+  margin-bottom: 4px;
+}
+.import-options .ant-radio-wrapper {
+  margin-bottom: 0;
+}
+@media (max-width: 900px) {
+  .import-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.plain-list {
+  margin: 0;
+  padding-left: 16px;
+}
+
+/* 6.1: opening stock */
+.opening-line {
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius);
+}
+.opening-line label {
+  display: inline-block;
+  margin-bottom: 4px;
+}
+.opening-line .ant-select,
+.opening-line .ant-tree-select {
+  width: 100%;
+}
+.opening-line > .ant-btn {
+  margin-top: 12px;
+}
+.opening-error {
+  margin-top: 8px;
+  color: var(--ant-color-error);
+}
+
+/* Phase 4 screens: warehouses */
+.tab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+/* stock screens */
+.sub-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+.sub-nav a {
+  padding: 8px 12px;
+  color: var(--color-muted);
+  border-bottom: 2px solid transparent;
+}
+.sub-nav a.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+  font-weight: 500;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.filter-wide {
+  min-width: 200px;
+}
+.filter-wide > .ant-select,
+.filter-wide > .ant-tree-select {
+  width: 100%;
+}
+.date-filter {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.date-filter input {
+  width: auto;
+}
+.unit-tree {
+  list-style: none;
+  margin: 0;
+  padding-left: 16px;
+}
+
+.ant-tag.tag-primary {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  border-color: transparent;
+}
+
+/* 6.4: a simple print view of a document until the print templates of 13.3 */
+@media print {
+  aside,
+  header,
+  .no-print,
+  .ant-tabs-nav {
+    display: none !important;
+  }
+}
+
+/* 6.4: the capacity meter of theme.html#warehouse */
+.capacity-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.meter {
+  flex: 1;
+  height: 6px;
+  min-width: 60px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  background: var(--color-surface-2);
+}
+.meter i {
+  display: block;
+  height: 100%;
+  background: var(--color-primary);
+}
+.meter i.hi {
+  background: var(--color-warning);
+}
+
+.doc-head .ant-select {
+  width: 100%;
+}
+
+/* One page of labels as the server draws it (7.1). The page is white paper in every theme. */
+.label-preview {
+  width: 100%;
+  min-height: 320px;
+  border: 1px solid var(--ant-color-border);
+  background: white;
+}
+
+/* The scan box of the document forms (7.2). */
+.scan-under {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 4px;
+}
+.scan-bad {
+  color: var(--ant-color-error);
+}
+.camera-view {
+  width: 100%;
+  max-height: 60vh;
+}
+
+/* Identification policies (7.3). */
+.policy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0;
+}
+.policy-add {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0 12px;
+  align-items: end;
+}
+.policy-add > button {
+  margin-bottom: 24px;
+}
+
+/* Mass scan screens (7.4), like theme.html#scan. */
+.phone {
+  max-width: 420px;
+  margin: 0 auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+}
+.phone-top {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  padding: 14px 16px;
+  border-radius: 17px 17px 0 0;
+}
+.phone-top .ant-select {
+  width: 100%;
+  margin-top: 6px;
+}
+.phone-section {
+  padding: 12px 14px;
+}
+.phone .ant-btn:not(.ant-btn-link),
+.phone .ant-input,
+.phone .ant-input-number,
+.phone .scan-row-end .ant-btn,
+.phone .ant-select-selector {
+  min-height: 44px;
+}
+.counters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 0 14px;
+}
+.counters.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+.counter {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 8px 4px;
+  text-align: center;
+}
+.counter b {
+  display: block;
+  font-size: 20px;
+}
+.counter span {
+  font-size: 11px;
+  color: var(--color-muted);
+}
+.counter.ok,
+.scan-mark.VALID {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+.counter.warn,
+.scan-mark.ALREADY_ISSUED {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+.counter.bad,
+.scan-mark.NOT_FOUND,
+.scan-mark.OUT_OF_SCOPE {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+.scanlist {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+.scanlist li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--color-border);
+}
+.scan-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  flex: none;
+}
+.scan-row-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.scan-row-end {
+  margin-left: auto;
+  display: flex;
+  flex: none;
+}
+.scan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--color-border);
+  position: sticky;
+  bottom: 0;
+  background: var(--color-surface);
+  border-radius: 0 0 17px 17px;
+}
+.scan-actions .ant-btn {
+  flex: 1;
+}
+.scan-why {
+  flex-basis: 100%;
+  color: var(--color-muted);
+}
+@media (max-width: 480px) {
+  .phone {
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    margin: 0 -12px;
+  }
+  .phone-top {
+    border-radius: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- dashboards (8.2) */
+.dash-bar {
+  margin-bottom: 16px;
+}
+.dash-filter {
+  min-width: 190px;
+}
+.dash-hint {
+  margin-bottom: 12px;
+}
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: 72px;
+  gap: 16px;
+}
+.dash-cell {
+  grid-column: var(--col) / span var(--span);
+  grid-row: var(--row) / span var(--rows);
+  min-width: 0;
+}
+.dash-grid .card + .card {
+  margin-top: 0;
+}
+.widget {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.widget-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px 0;
+}
+.widget-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.widget-link {
+  white-space: nowrap;
+  font-size: 13px;
+}
+.widget-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px 16px 12px;
+}
+.kpi-value {
+  font-size: 26px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.kpi-value.long {
+  font-size: 20px;
+}
+.kpi-value.warn {
+  color: var(--color-warning);
+}
+.dash-chart {
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+}
+.widget-table {
+  overflow-x: auto;
+}
+.widget-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.widget-table th,
+.widget-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+.widget-table th {
+  color: var(--color-muted);
+  font-weight: 500;
+}
+.widget-table .num {
+  text-align: right;
+  white-space: nowrap;
+}
+.activity {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.activity li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.activity-tag {
+  margin-left: 8px;
+}
+.dash-edit .widget-head {
+  cursor: move;
+}
+.dash-edit .react-grid-item.react-grid-placeholder {
+  background: var(--color-primary);
+  opacity: 0.15;
+}
+@media (max-width: 900px) {
+  .dash-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
+  .dash-cell {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .dash-chart {
+    height: 240px;
+  }
+  .dash-filter {
+    min-width: 150px;
+  }
+}
+
+/* Reports (8.4) */
+.report-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.report-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.report-columns {
+  min-width: 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  margin: 0;
+  padding: 0 0 14px;
+}
+.report-filters > .dash-filter {
+  width: 220px;
+}
+/* a picked item with a long name must not spill over the filter beside it */
+.report-filters > .dash-filter .ant-select {
+  width: 100%;
+}
+.report-columns legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  color: var(--color-muted);
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+.report-columns .ant-checkbox-group {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.report-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0 0;
+}
+
+/* a list with many pages must not push the page sideways on a phone */
+.ant-pagination {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}

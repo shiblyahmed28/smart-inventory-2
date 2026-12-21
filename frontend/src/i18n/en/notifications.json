@@ -1,0 +1,110 @@
+{
+  "channel": {
+    "IN_APP": "In the app",
+    "EMAIL": "E-mail"
+  },
+  "list": {
+    "title": "Notifications",
+    "note": "Messages for you in this organization.",
+    "unread": "Unread",
+    "markAllRead": "Mark all read",
+    "viewAll": "View all notifications",
+    "emptyTitle": "No notifications",
+    "emptyText": "New messages will appear here.",
+    "errorTitle": "The notifications could not be loaded"
+  },
+  "rules": {
+    "title": "Notification rules",
+    "note": "Who is told about what, and how.",
+    "tab": "Rules",
+    "add": "New rule",
+    "editTitle": "Edit rule",
+    "name": "Name",
+    "event": "Event",
+    "channels": "Channels",
+    "recipients": "Recipients",
+    "on": "On",
+    "switch": "Turn “{{name}}” on or off",
+    "eventUser": "The person it is about",
+    "userCount_one": "{{count}} person",
+    "userCount_other": "{{count}} people",
+    "privateHint": "This event is private: only the person it is about can receive it.",
+    "roles": "People with these roles",
+    "rolesHint": "Only holders whose scope covers the event receive it.",
+    "warehouseRoles": "Roles at the warehouse of the event",
+    "warehouseRolesHint": "Organization-wide holders are left out.",
+    "users": "Selected people",
+    "emails": "Other e-mail addresses",
+    "throttle": "At most once every (minutes)",
+    "throttleHint": "0 sends every time.",
+    "emptyTitle": "No rules yet",
+    "emptyText": "Without a rule nobody is notified."
+  },
+  "templates": {
+    "tab": "Wording",
+    "channel": "Channel",
+    "language": "Language",
+    "subject": "Subject",
+    "body": "Message",
+    "variables": "You can use",
+    "own": "Your organization's wording",
+    "default": "Standard wording",
+    "preview": "Preview",
+    "restore": "Back to the standard wording",
+    "errorTitle": "The wording could not be loaded"
+  },
+  "deliveries": {
+    "tab": "E-mail log",
+    "when": "When",
+    "to": "To",
+    "status": "Status",
+    "problem": "Problem",
+    "emptyTitle": "No e-mails yet",
+    "is": {
+      "QUEUED": "Waiting",
+      "SENT": "Sent",
+      "FAILED": "Failed",
+      "SKIPPED": "Skipped"
+    }
+  },
+  "email": {
+    "title": "E-mail settings",
+    "note": "The server that sends this organization's notification e-mails.",
+    "serverTitle": "Mail server",
+    "usingDefault": "No server is saved. The server configured at installation is used.",
+    "host": "Server",
+    "port": "Port",
+    "security": "Encryption",
+    "securityIs": {
+      "TLS": "STARTTLS",
+      "SSL": "SSL/TLS",
+      "NONE": "None"
+    },
+    "timeout": "Timeout (seconds)",
+    "username": "Username",
+    "password": "Password",
+    "passwordSaved": "Saved. Type to replace it.",
+    "fromEmail": "Sender address",
+    "fromName": "Sender name",
+    "replyTo": "Reply-to address",
+    "adminBcc": "Administrator copy (BCC)",
+    "active": "Use this server",
+    "saved": "E-mail settings saved.",
+    "testTitle": "Send a test",
+    "testTo": "Send to (empty: your own address)",
+    "sendTest": "Send test email",
+    "testHint": "The test uses the settings that are saved now.",
+    "testSent": "The test e-mail was sent.",
+    "testFailed": "The test e-mail could not be sent.",
+    "errorTitle": "The e-mail settings could not be loaded",
+    "reason": {
+      "authentication_failed": "The server did not accept the username or password.",
+      "connection_failed": "The server could not be reached.",
+      "timeout": "The server did not answer in time.",
+      "tls_failed": "The encrypted connection could not be set up.",
+      "recipient_refused": "The server refused the recipient address.",
+      "sender_refused": "The server refused the sender address.",
+      "smtp_error": "The server answered with an error."
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Smart Inventory",
+  "short_name": "Inventory",
+  "description": "Inventory and warehouse management: scanning screens for phones and handhelds.",
+  "start_url": "/scan/out",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F4F6F9",
+  "theme_color": "#1F4E79",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Mass stock out", "url": "/scan/out" },
+    { "name": "Mass stock in", "url": "/scan/in" }
+  ]
+}

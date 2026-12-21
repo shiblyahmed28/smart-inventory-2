@@ -119,7 +119,8 @@ per-user licensing. Bangla + English. Works with or without barcode/RFID/BLE har
 | Deployment steps, ports, services       | `docs/DEPLOY.md`                                    |
 | Users, roles, seed data, test steps     | `docs/MANUALS.md`                                   |
 | Chose a library / pattern / trade-off   | `docs/DECISIONS.md`                                 |
-| **Always**                              | `TODO.md` (move the item) + `CHANGELOG.md` (Unreleased) |
+| **Always**                              | `TODO.md` (move the item, update "Due now") + `CHANGELOG.md` (Unreleased) |
+| A phase closes                          | also rewrite `STATUS.md` and end the report with what to do next |
 
 ## Definition of done
 - [ ] Every acceptance criterion in the prompt or CR is met, with evidence

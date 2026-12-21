@@ -13,7 +13,8 @@ argument-hint: "<phase number, e.g. 8>"
    FAIL → stop and list blockers. PASS WITH FIXES → fix them (`fix(<module>): review phase $ARGUMENTS — …`) and re-run step 2.
 4. Regenerate `docs/openapi.yaml`. In `CHANGELOG.md`: if this phase has a milestone tag in `docs/prompts/README.md`, move
    Unreleased into `## <tag> (<date>)`; otherwise add "Phase $ARGUMENTS closed" under Unreleased. Mark the phase closed in `TODO.md`
-   and tick its rows in the Plan table of `docs/prompts/README.md`.
+   and tick its rows in the Plan table of `docs/prompts/README.md`. Also rewrite `STATUS.md` (phase table, due items, last
+   check results, open items for the human, next command) and update "Due now" in `TODO.md`, so both go in the close commit.
 5. Commit and tag:
    ```bash
    git add -A

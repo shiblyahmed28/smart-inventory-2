@@ -47,3 +47,13 @@ No document state machine in this module.
 
 ## Open points
 - none
+
+## As built (3.5): Excel import / export
+- **App `apps.imports`**: models `ImportJob`, `ImportJobRow`; `workbook.py` (read and write .xlsx / .csv with openpyxl), `entities/` (one adapter per kind, all calling the **same services as the screens**), `services.py` (create_job, run_validation, start_commit, run_commit, discard, template/export/error files), `tasks.py` (`imports.validate_job`, `imports.commit_job`).
+- **Kinds:** units, unit conversions, categories (column `path` such as `STATIONERY/PAPER`, parents first; a path never moves a category), item types, brands, manufacturers, items (key SKU, else the old code, else a new item with an automatic SKU; custom fields as `cf.<code>` columns), suppliers (+ custom fields), receiver parties (only the unlinked types; users, employees and units become parties on their own). **Warehouses and locations (4.2):** `WAREHOUSE` (key code; `status`; a blank unit leaves it; the organization's warehouse custom fields as `cf.<code>` columns since 4.4) and `LOCATION` (key warehouse + full code, parents before children; system locations excluded); **Opening stock (6.1, D-063):** `OPENING_STOCK` (columns warehouse, location, sku, qty, uom, unit_cost, lot_no, mfg_date, expiry_date, serial_no, remarks); needs `inventory.opening.post` organization-wide; one document per warehouse; no export; a file whose opening still stands is refused (422 `already_imported`).
+- **Upsert** by business code: a row creates, changes or leaves the record as it is (`CREATE`, `UPDATE`, `UNCHANGED`); a blank cell on an existing record leaves that field alone, a cleared custom field cell clears it. Re-importing a file changes nothing.
+- **Dry run** = the real services run inside a transaction that is rolled back, so the check finds exactly what a commit would. Nothing is written, no audit entry of the records, no number-series or SKU counter moves.
+- **Modes:** `ALL_OR_NOTHING` imports only a file without errors, in one transaction (any failure at commit time undoes everything and the job is `FAILED`); `PER_ROW` imports the good rows and lists the others.
+- **Permissions:** `imports.job.run` plus the master data write permission of the kind, organization-wide (D-048). The same permission codes guard exports.
+- **Limits:** 20,000 rows and 10 MB per file. Speed is that of the services: about 30 ms per item (D-048).
+- **Screen:** `/admin/imports`, upload → check preview (counts, rows, problems in English and Bangla) → import, plus the job history; the Items page links to it.

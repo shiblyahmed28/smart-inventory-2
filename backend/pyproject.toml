@@ -1,0 +1,108 @@
+[project]
+name = "smart-inventory-backend"
+version = "0.1.0"
+description = "Smart Inventory backend (Django modular monolith)"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "django>=6.1,<6.2",
+    "djangorestframework>=3.16",
+    "drf-spectacular>=0.28",
+    "django-environ>=0.12",
+    "psycopg[binary]>=3.2",
+    "redis>=5.2",
+    "celery>=5.5,<6",
+    "cryptography>=44",
+    "gunicorn>=23",
+    "drf-spectacular-sidecar>=2026.10.1",
+    "pyjwt[crypto]>=2.15.1",
+    "maxminddb>=2.6",
+    "openpyxl>=3.1.5",
+    "weasyprint>=66",
+    "segno>=1.6",
+    "python-barcode>=0.16",
+    "packaging>=26.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-django>=4.9",
+    "factory-boy>=3.3",
+    "ruff>=0.8",
+    "black>=24",
+    "mypy>=1.13",
+    "django-stubs>=5.1",
+    "djangorestframework-stubs>=3.15",
+    "import-linter>=2.1",
+    "pytest-xdist>=3.9.0",
+    "hypothesis>=6.177.1",
+    "zxing-cpp>=2.3",
+    "pypdf>=6",
+    "pypdfium2>=4",
+]
+
+[tool.uv]
+package = false
+
+[tool.black]
+line-length = 120
+target-version = ["py313"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+extend-exclude = ["migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "DJ", "C4", "SIM", "RUF"]
+ignore = ["S101", "RUF012", "DJ001"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S", "B018"]
+"**/test_*.py" = ["S", "B018", "RUF001"]
+"**/tests/urls.py" = ["RUF001", "S"]
+"config/settings/*.py" = ["S105", "S104"]
+
+[tool.mypy]
+python_version = "3.13"
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+ignore_missing_imports = true
+exclude = ["migrations/"]
+
+[tool.django-stubs]
+django_settings_module = "config.settings.test"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py"]
+testpaths = ["core", "apps", "tests"]
+cache_dir = "/tmp/pytest_cache"
+addopts = "-ra --strict-markers --ds=config.settings.test"
+markers = [
+    "slow: takes more than a few seconds (volume tests)",
+    "timing: asserts how long something takes, so it runs on its own, never beside other workers",
+]
+
+[tool.importlinter]
+root_packages = ["core", "apps"]
+
+[[tool.importlinter.contracts]]
+name = "core never imports apps"
+type = "forbidden"
+source_modules = ["core"]
+forbidden_modules = ["apps"]
+
+[[tool.importlinter.contracts]]
+name = "only the inventory app touches the ledger models"
+type = "forbidden"
+source_modules = [
+    "core", "apps.masterdata", "apps.warehouses", "apps.imports", "apps.identification", "apps.analytics",
+    "apps.workflow",
+]
+forbidden_modules = ["apps.inventory.models"]
+# Calling the inventory services and selectors is the way in (D-063): only a direct import of the models is refused.
+allow_indirect_imports = true

@@ -27,16 +27,19 @@ per-user licensing or ERP footprint a poor fit. A Bangladesh Railway edition wil
 | AI (`ai`) | Forecasts, reorder suggestions, anomalies, local read-only assistant | see TODO.md |
 | Hardware (`hardware`, optional) | RFID / BLE adapter layer | see TODO.md |
 
-## Quick start (localhost, after sub-phase 0.5)
+## Quick start (localhost)
+Needs Docker (Compose v2), `make`, and for the checks `uv` (Python) and `pnpm` (`npm i -g pnpm@12.29.0`).
 ```bash
-cp .env.example .env          # fill local values; never commit .env
-make up                       # starts postgres, redis, keycloak, backend, worker, beat, frontend, nginx, mailpit
-make migrate seed             # schema + demo organizations, users, stock
+cp .env.example .env          # then fill the empty values with local, development-only ones; never commit .env
+make up                       # builds and starts postgres, redis, keycloak, backend, worker, beat, frontend, nginx, mailpit
+make migrate seed             # schema + the demo users in Keycloak (demo business data arrives with later phases)
 ```
-- App (through nginx): http://localhost:8080
+- App (through nginx): http://localhost:8080 (set `NGINX_HOST_PORT` in `.env` if the port is taken; the URL changes with it)
 - API: http://localhost:8080/api/v1/ · API docs: http://localhost:8080/api/docs/ (dev only)
 - Keycloak admin (dev): http://localhost:8081 · Mailpit (dev email inbox): http://localhost:8025
-- Demo logins: see `docs/MANUALS.md`
+- Demo logins: see `docs/MANUALS.md` (for example `orgadmin`)
+- Start over: `make down v=-v && make up migrate seed` (deletes the local database). Reset demo data only: `make seed a="--reset"`.
+- Checks: `make check`; browser tests: `make e2e` (stack running and seeded; `E2E_BASE_URL` if not on 8080).
 
 For VM deployment, see `docs/DEPLOY.md`.
 

@@ -56,77 +56,77 @@ Open the next prompt file from the table below and paste: *"Execute docs/prompts
 
 | Phase | Sub-phase | Prompt file | Status |
 |-------|-----------|-------------|--------|
-| 0 Foundation | 0.1 Repo scaffold, Docker Compose, Makefile, CI | `phase-00-01-scaffold-docker.md` | ☐ |
-|   | 0.2 Backend skeleton and shared core | `phase-00-02-backend-core.md` | ☐ |
-|   | 0.3 Keycloak identity: realm as code, JWT, JIT users | `phase-00-03-keycloak-identity.md` | ☐ |
-|   | 0.4 Frontend shell from the mockup, login, themes, i18n | `phase-00-04-frontend-shell.md` | ☐ |
-|   | 0.5 Celery, seed_demo framework, email smoke test, tooling | `phase-00-05-quality-seed-celery.md` | ☐ |
+| 0 Foundation | 0.1 Repo scaffold, Docker Compose, Makefile, CI | `phase-00-01-scaffold-docker.md` | ☑ |
+|   | 0.2 Backend skeleton and shared core | `phase-00-02-backend-core.md` | ☑ |
+|   | 0.3 Keycloak identity: realm as code, JWT, JIT users | `phase-00-03-keycloak-identity.md` | ☑ |
+|   | 0.4 Frontend shell from the mockup, login, themes, i18n | `phase-00-04-frontend-shell.md` | ☑ |
+|   | 0.5 Celery, seed_demo framework, email smoke test, tooling | `phase-00-05-quality-seed-celery.md` | ☑ |
 | | phase close | `/audit-phase 0` + `/phase-done 0` (or checklist above) | ☐ |
-| 1 Organizations, users and RBAC | 1.1 Organizations, org units, fiscal years, memberships (backend) | `phase-01-01-organizations-backend.md` | ☐ |
-|   | 1.2 Users, profiles, employees, preferences, Keycloak admin adapter | `phase-01-02-users-keycloak-admin.md` | ☐ |
-|   | 1.3 RBAC engine: permission registry, roles, scoped assignments | `phase-01-03-rbac-engine.md` | ☐ |
-|   | 1.4 Enforce permissions everywhere, /me permissions, authorization matrix | `phase-01-04-rbac-enforcement.md` | ☐ |
-|   | 1.5 Screens: organization, users, employees, roles, preferences | `phase-01-05-org-users-roles-ui.md` | ☐ |
-|   | 1.6 Phase 1 manual tests and docs check | `phase-01-06-phase1-manual-tests.md` | ☐ |
+| 1 Organizations, users and RBAC | 1.1 Organizations, org units, fiscal years, memberships (backend) | `phase-01-01-organizations-backend.md` | ☑ |
+|   | 1.2 Users, profiles, employees, preferences, Keycloak admin adapter | `phase-01-02-users-keycloak-admin.md` | ☑ |
+|   | 1.3 RBAC engine: permission registry, roles, scoped assignments | `phase-01-03-rbac-engine.md` | ☑ |
+|   | 1.4 Enforce permissions everywhere, /me permissions, authorization matrix | `phase-01-04-rbac-enforcement.md` | ☑ |
+|   | 1.5 Screens: organization, users, employees, roles, preferences | `phase-01-05-org-users-roles-ui.md` | ☑ |
+|   | 1.6 Phase 1 manual tests and docs check | `phase-01-06-phase1-manual-tests.md` | ☑ |
 | | phase close | `/audit-phase 1` + `/phase-done 1` (or checklist above) | ☐ |
-| 2 Audit, settings and notifications | 2.1 Audit log, login history, sessions, force logout, attachments (backend) | `phase-02-01-audit-sessions-files.md` | ☐ |
-|   | 2.2 Master Settings registry, module flags, terminology, number series | `phase-02-02-settings-registry.md` | ☐ |
-|   | 2.3 Notification engine and email configuration | `phase-02-03-notifications-email.md` | ☐ |
-|   | 2.4 Screens: audit, sessions, Master Settings, notifications | `phase-02-04-admin-screens.md` | ☐ |
-|   | 2.5 Phase 2 manual tests and docs check | `phase-02-05-phase2-manual-tests.md` | ☐ |
+| 2 Audit, settings and notifications | 2.1 Audit log, login history, sessions, force logout, attachments (backend) | `phase-02-01-audit-sessions-files.md` | ☑ |
+|   | 2.2 Master Settings registry, module flags, terminology, number series | `phase-02-02-settings-registry.md` | ☑ |
+|   | 2.3 Notification engine and email configuration | `phase-02-03-notifications-email.md` | ☑ |
+|   | 2.4 Screens: audit, sessions, Master Settings, notifications | `phase-02-04-admin-screens.md` | ☑ |
+|   | 2.5 Phase 2 manual tests and docs check | `phase-02-05-phase2-manual-tests.md` | ☑ |
 | | phase close | `/audit-phase 2` + `/phase-done 2` (or checklist above) | ☐ |
-| 3 Master data | 3.1 UOM, conversions, categories, item types, brands, manufacturers | `phase-03-01-uom-categories-types.md` | ☐ |
-|   | 3.2 Items / SKU and custom fields (backend) | `phase-03-02-items-custom-fields.md` | ☐ |
-|   | 3.3 Suppliers and receiver parties (backend) | `phase-03-03-suppliers-parties.md` | ☐ |
-|   | 3.4 Screens: master data and setup checklist | `phase-03-04-masterdata-ui.md` | ☐ |
-|   | 3.5 Excel import / export with dry-run | `phase-03-05-imports.md` | ☐ |
-|   | 3.6 Phase 3 manual tests and docs check | `phase-03-06-phase3-manual-tests.md` | ☐ |
-| | phase close | `/audit-phase 3` + `/phase-done 3` (or checklist above) | ☐ |
-| 4 Warehouses | 4.1 Warehouses, location levels, location tree, capacity (backend) | `phase-04-01-warehouses-locations.md` | ☐ |
-|   | 4.2 Warehouse scope completion, team, item-warehouse policies | `phase-04-02-warehouse-scope-policies.md` | ☐ |
-|   | 4.3 Screens: warehouses, location tree, team, policies | `phase-04-03-warehouses-ui.md` | ☐ |
-|   | 4.4 Phase 4 manual tests and docs check | `phase-04-04-phase4-manual-tests.md` | ☐ |
+| 3 Master data | 3.1 UOM, conversions, categories, item types, brands, manufacturers | `phase-03-01-uom-categories-types.md` | ☑ |
+|   | 3.2 Items / SKU and custom fields (backend) | `phase-03-02-items-custom-fields.md` | ☑ |
+|   | 3.3 Suppliers and receiver parties (backend) | `phase-03-03-suppliers-parties.md` | ☑ |
+|   | 3.4 Screens: master data and setup checklist | `phase-03-04-masterdata-ui.md` | ☑ |
+|   | 3.5 Excel import / export with dry-run | `phase-03-05-imports.md` | ☑ |
+|   | 3.6 Phase 3 manual tests and docs check | `phase-03-06-phase3-manual-tests.md` | ☑ |
+| | phase close | `/audit-phase 3` + `/phase-done 3` (or checklist above) | ☑ |
+| 4 Warehouses | 4.1 Warehouses, location levels, location tree, capacity (backend) | `phase-04-01-warehouses-locations.md` | ☑ |
+|   | 4.2 Warehouse scope completion, team, item-warehouse policies | `phase-04-02-warehouse-scope-policies.md` | ☑ |
+|   | 4.3 Screens: warehouses, location tree, team, policies | `phase-04-03-warehouses-ui.md` | ☑ |
+|   | 4.4 Phase 4 manual tests and docs check | `phase-04-04-phase4-manual-tests.md` | ☑ |
 | | phase close | `/audit-phase 4` + `/phase-done 4` (or checklist above) | ☐ |
-| 5 Inventory engine | 5.1 Ledger models, statuses, triggers and constraints | `phase-05-01-ledger-models.md` | ☐ |
-|   | 5.2 Posting service: atomic, locked, idempotent, reversible | `phase-05-02-posting-service.md` | ☐ |
-|   | 5.3 Valuation: weighted average, FIFO, specific identification | `phase-05-03-valuation.md` | ☐ |
-|   | 5.4 Lots, serialized units with OIDs, identifier abstraction | `phase-05-04-lots-units-identifiers.md` | ☐ |
-|   | 5.5 Stock enquiry, ledger, bin card and reverse APIs | `phase-05-05-inventory-read-api.md` | ☐ |
-|   | 5.6 Screens: stock enquiry, ledger viewer, item stock tab | `phase-05-06-stock-enquiry-ui.md` | ☐ |
-|   | 5.7 Phase 5 manual tests and docs check | `phase-05-07-phase5-manual-tests.md` | ☐ |
-| | phase close | `/audit-phase 5` + `/phase-done 5` (or checklist above) | ☐ |
-| 6 Stock documents and transfers | 6.1 Opening stock (manual and Excel) | `phase-06-01-opening-stock.md` | ☐ |
-|   | 6.2 Stock in and stock out documents (backend) | `phase-06-02-stock-in-out.md` | ☐ |
-|   | 6.3 Returns with inspection, adjustments, status changes (backend) | `phase-06-03-returns-adjustments.md` | ☐ |
-|   | 6.4 Screens: stock in, stock out, return, adjustment, status change | `phase-06-04-stock-documents-ui.md` | ☐ |
-|   | 6.5 Reservations and transfers with in-transit (backend) | `phase-06-05-transfers-reservations.md` | ☐ |
-|   | 6.6 Screens: transfers and in-transit | `phase-06-06-transfers-ui.md` | ☐ |
-|   | 6.7 Reorder events, expiry alerts, low-stock notifications | `phase-06-07-reorder-expiry-alerts.md` | ☐ |
-|   | 6.8 Phase 6 manual tests and docs check | `phase-06-08-phase6-manual-tests.md` | ☐ |
-| | phase close | `/audit-phase 6` + `/phase-done 6` (or checklist above) | ☐ |
-| 7 Barcode, QR and scanning | 7.1 Barcode/QR generation and label printing | `phase-07-01-labels.md` | ☐ |
-|   | 7.2 Scan input, camera scanner and scan resolve | `phase-07-02-scan-components.md` | ☐ |
-|   | 7.3 Identification policies (Disabled / Optional / Required) | `phase-07-03-identification-policies.md` | ☐ |
-|   | 7.4 Mass stock in / out sessions and PWA scan screens | `phase-07-04-mass-scan-pwa.md` | ☐ |
-|   | 7.5 Phase 7 manual tests and docs check | `phase-07-05-phase7-manual-tests.md` | ☐ |
+| 5 Inventory engine | 5.1 Ledger models, statuses, triggers and constraints | `phase-05-01-ledger-models.md` | ☑ |
+|   | 5.2 Posting service: atomic, locked, idempotent, reversible | `phase-05-02-posting-service.md` | ☑ |
+|   | 5.3 Valuation: weighted average, FIFO, specific identification | `phase-05-03-valuation.md` | ☑ |
+|   | 5.4 Lots, serialized units with OIDs, identifier abstraction | `phase-05-04-lots-units-identifiers.md` | ☑ |
+|   | 5.5 Stock enquiry, ledger, bin card and reverse APIs | `phase-05-05-inventory-read-api.md` | ☑ |
+|   | 5.6 Screens: stock enquiry, ledger viewer, item stock tab | `phase-05-06-stock-enquiry-ui.md` | ☑ |
+|   | 5.7 Phase 5 manual tests and docs check | `phase-05-07-phase5-manual-tests.md` | ☑ |
+| | phase close | `/audit-phase 5` + `/phase-done 5` (or checklist above) | ☑ |
+| 6 Stock documents and transfers | 6.1 Opening stock (manual and Excel) | `phase-06-01-opening-stock.md` | ☑ |
+|   | 6.2 Stock in and stock out documents (backend) | `phase-06-02-stock-in-out.md` | ☑ |
+|   | 6.3 Returns with inspection, adjustments, status changes (backend) | `phase-06-03-returns-adjustments.md` | ☑ |
+|   | 6.4 Screens: stock in, stock out, return, adjustment, status change | `phase-06-04-stock-documents-ui.md` | ☑ |
+|   | 6.5 Reservations and transfers with in-transit (backend) | `phase-06-05-transfers-reservations.md` | ☑ |
+|   | 6.6 Screens: transfers and in-transit | `phase-06-06-transfers-ui.md` | ☑ |
+|   | 6.7 Reorder events, expiry alerts, low-stock notifications | `phase-06-07-reorder-expiry-alerts.md` | ☑ |
+|   | 6.8 Phase 6 manual tests and docs check | `phase-06-08-phase6-manual-tests.md` | ☑ |
+| | phase close | `/audit-phase 6` + `/phase-done 6` (or checklist above) | ☑ |
+| 7 Barcode, QR and scanning | 7.1 Barcode/QR generation and label printing | `phase-07-01-labels.md` | ☑ |
+|   | 7.2 Scan input, camera scanner and scan resolve | `phase-07-02-scan-components.md` | ☑ |
+|   | 7.3 Identification policies (Disabled / Optional / Required) | `phase-07-03-identification-policies.md` | ☑ |
+|   | 7.4 Mass stock in / out sessions and PWA scan screens | `phase-07-04-mass-scan-pwa.md` | ☑ |
+|   | 7.5 Phase 7 manual tests and docs check | `phase-07-05-phase7-manual-tests.md` | ☑ |
 | | phase close | `/audit-phase 7` + `/phase-done 7` (or checklist above) | ☐ |
-| 8 Dashboards, reports and v1.0 release | 8.1 Dashboard engine (backend) | `phase-08-01-dashboard-engine.md` | ☐ |
-|   | 8.2 Screens: dashboards | `phase-08-02-dashboard-ui.md` | ☐ |
-|   | 8.3 Report engine: formats, column selection, access, background runs | `phase-08-03-report-engine.md` | ☐ |
-|   | 8.4 Screens: report list and runner | `phase-08-04-report-runner-ui.md` | ☐ |
-|   | 8.5 Standard report pack | `phase-08-05-standard-reports.md` | ☐ |
-|   | 8.6 Monthly snapshots, monthly email, global search | `phase-08-06-snapshots-search.md` | ☐ |
-|   | 8.7 v1.0.0: demo data, demo script, VM deployment | `phase-08-07-v1-demo-release.md` | ☐ |
-|   | 8.8 Phase 8 manual tests and docs check | `phase-08-08-phase8-manual-tests.md` | ☐ |
-| | phase close | `/audit-phase 8` + `/phase-done 8` (or checklist above) | ☐ |
-| 9 Approvals, requisitions and custody | 9.1 Generic approval engine (backend) | `phase-09-01-approval-engine.md` | ☐ |
-|   | 9.2 Screens: approvals inbox, timeline, chain designer | `phase-09-02-approval-ui.md` | ☐ |
-|   | 9.3 Requisitions and entitlements (backend) | `phase-09-03-requisitions-entitlements.md` | ☐ |
-|   | 9.4 Reserve on approval, issue against requisition, collection, handover | `phase-09-04-requisition-issue.md` | ☐ |
-|   | 9.5 Screens: requisitions, store queue, collection | `phase-09-05-requisitions-ui.md` | ☐ |
-|   | 9.6 Custody of returnable items | `phase-09-06-custody.md` | ☐ |
-|   | 9.7 Phase 9 manual tests and docs check | `phase-09-07-phase9-manual-tests.md` | ☐ |
-| | phase close | `/audit-phase 9` + `/phase-done 9` (or checklist above) | ☐ |
+| 8 Dashboards, reports and v1.0 release | 8.1 Dashboard engine (backend) | `phase-08-01-dashboard-engine.md` | ☑ |
+|   | 8.2 Screens: dashboards | `phase-08-02-dashboard-ui.md` | ☑ |
+|   | 8.3 Report engine: formats, column selection, access, background runs | `phase-08-03-report-engine.md` | ☑ |
+|   | 8.4 Screens: report list and runner | `phase-08-04-report-runner-ui.md` | ☑ |
+|   | 8.5 Standard report pack | `phase-08-05-standard-reports.md` | ☑ |
+|   | 8.6 Monthly snapshots, monthly email, global search | `phase-08-06-snapshots-search.md` | ☑ |
+|   | 8.7 v1.0.0: demo data, demo script, VM deployment | `phase-08-07-v1-demo-release.md` | ☑ |
+|   | 8.8 Phase 8 manual tests and docs check | `phase-08-08-phase8-manual-tests.md` | ☑ |
+| | phase close | `/audit-phase 8` + `/phase-done 8` (or checklist above) | ☑ |
+| 9 Approvals, requisitions and custody | 9.1 Generic approval engine (backend) | `phase-09-01-approval-engine.md` | ☑ |
+|   | 9.2 Screens: approvals inbox, timeline, chain designer | `phase-09-02-approval-ui.md` | ☑ |
+|   | 9.3 Requisitions and entitlements (backend) | `phase-09-03-requisitions-entitlements.md` | ☑ |
+|   | 9.4 Reserve on approval, issue against requisition, collection, handover | `phase-09-04-requisition-issue.md` | ☑ |
+|   | 9.5 Screens: requisitions, store queue, collection | `phase-09-05-requisitions-ui.md` | ☑ |
+|   | 9.6 Custody of returnable items | `phase-09-06-custody.md` | ☑ |
+|   | 9.7 Phase 9 manual tests and docs check | `phase-09-07-phase9-manual-tests.md` | ☑ |
+| | phase close | `/audit-phase 9` + `/phase-done 9` (or checklist above) | ☑ |
 | 10 Procurement-lite | 10.1 Purchase requisitions | `phase-10-01-purchase-requisitions.md` | ☐ |
 |   | 10.2 Purchase orders with revisions | `phase-10-02-purchase-orders.md` | ☐ |
 |   | 10.3 Goods receipt against PO, inspection, supplier returns (backend) | `phase-10-03-goods-receipt.md` | ☐ |

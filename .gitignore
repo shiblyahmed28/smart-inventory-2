@@ -25,11 +25,13 @@ test-results/
 # django runtime
 backend/staticfiles/
 backend/media/
+backend/var/
 
 # backups and dumps
 backups/*
 !backups/.gitkeep
 *.sql
+!deploy/postgres/init.sql
 *.dump
 
 # reference copy of the old system (read-only, outside git)
@@ -40,3 +42,5 @@ smart-inventory-legacy/
 .idea/
 .vscode/*
 !.vscode/extensions.json
+.venv/
+frontend/tsconfig.tsbuildinfo

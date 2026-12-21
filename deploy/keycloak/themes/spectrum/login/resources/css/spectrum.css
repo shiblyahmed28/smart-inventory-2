@@ -1,0 +1,76 @@
+/* Classic theme tokens (docs/mockup/README.md). Keep in step with frontend/src/theme/. */
+:root {
+  --si-primary: #1f4e79;
+  --si-primary-dark: #163a5b;
+  --si-primary-soft: #e6eef6;
+  --si-secondary: #c8102e;
+  --si-bg: #f3f5f8;
+  --si-surface: #ffffff;
+  --si-text: #1b2430;
+  --si-muted: #5b6878;
+  --si-border: #dde3ea;
+  --si-sidebar: #0f2740;
+  --si-danger: #c62828;
+  --si-radius: 8px;
+  --si-radius-sm: 6px;
+
+  --pf-v5-global--primary-color--100: var(--si-primary);
+  --pf-v5-global--primary-color--200: var(--si-primary-dark);
+  --pf-v5-global--link--Color: var(--si-primary);
+  --pf-v5-global--link--Color--hover: var(--si-primary-dark);
+  --pf-v5-global--danger-color--100: var(--si-danger);
+  --pf-v5-global--BorderRadius--sm: var(--si-radius-sm);
+  --pf-v5-global--FontFamily--text: "Inter", "Segoe UI", "Noto Sans", "Noto Sans Bengali", system-ui, sans-serif;
+  --pf-v5-global--FontFamily--heading: "Inter", "Segoe UI", "Noto Sans", "Noto Sans Bengali", system-ui, sans-serif;
+}
+
+html, body, .pf-v5-c-login {
+  font-family: var(--pf-v5-global--FontFamily--text);
+  font-size: 14px;
+  color: var(--si-text);
+}
+
+.pf-v5-c-login {
+  background: linear-gradient(135deg, var(--si-sidebar) 0 38%, var(--si-bg) 38% 100%);
+}
+
+.pf-v5-c-login__container { max-width: 960px; }
+
+.pf-v5-c-login__main {
+  background: var(--si-surface);
+  border: 1px solid var(--si-border);
+  border-radius: var(--si-radius);
+  box-shadow: 0 8px 24px rgba(15, 39, 64, 0.12);
+}
+
+#kc-header-wrapper, .pf-v5-c-brand { color: #fff; font-weight: 600; letter-spacing: 0.2px; }
+
+.pf-v5-c-login__main-header-desc, .pf-v5-c-form__helper-text { color: var(--si-muted); }
+
+.pf-v5-c-form-control { border-radius: var(--si-radius-sm); min-height: 34px; }
+
+.pf-v5-c-button.pf-m-primary {
+  background-color: var(--si-primary);
+  border-radius: var(--si-radius-sm);
+  min-height: 34px;
+}
+.pf-v5-c-button.pf-m-primary:hover, .pf-v5-c-button.pf-m-primary:focus { background-color: var(--si-primary-dark); }
+
+.pf-v5-c-alert.pf-m-danger { border-top-color: var(--si-danger); }
+
+a { color: var(--si-primary); }
+a:hover { color: var(--si-primary-dark); }
+
+/* The accent mark of the product (the red of the logo) */
+.pf-v5-c-login__main::before {
+  content: "";
+  display: block;
+  height: 4px;
+  border-radius: var(--si-radius) var(--si-radius) 0 0;
+  background: linear-gradient(90deg, var(--si-primary) 0 80%, var(--si-secondary) 80% 100%);
+}
+
+@media (max-width: 640px) {
+  .pf-v5-c-login { background: var(--si-bg); }
+  #kc-header-wrapper, .pf-v5-c-brand { color: var(--si-primary); }
+}

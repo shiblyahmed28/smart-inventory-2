@@ -45,6 +45,21 @@ Organization brand colour (Master Settings › Branding) replaces `--color-prima
 contrast against white is ≥ 4.5:1. Users can also change primary/background/text in "Customize colours…";
 the same contrast rule applies.
 
+## Mapping notes (as built in 0.4)
+
+- Tokens live in `frontend/src/theme/tokens.ts`; `ThemeProvider` writes them as CSS variables named exactly as in the mockup
+  (`--color-primary`, `--color-sidebar-active-bg`, `--chart-1` ...) and as `data-theme` on `<html>`; `antd.ts` maps them to Ant Design 6 tokens.
+- Tokens the mockup CSS has but the table above omits are kept as in `theme.html`: `--color-sidebar-active` (text on the active menu item),
+  `--color-success/warning/danger/info-soft`. Light, Dark and Green override only what `theme.html` overrides; the rest cascades from Classic.
+- Mapping choices beyond the table: `colorPrimaryHover` = `--color-primary-dark`; `colorBgElevated` = `--color-surface`; `colorSplit` = `--color-border`;
+  `Table.headerBg` = `--color-surface-2`; Dark uses antd's dark algorithm with these tokens on top.
+- **Known deviation:** Light's primary `#1677FF` has a contrast of about 3.98:1 on white (below 4.5:1). It is kept because it is the mockup value
+  (Ant Design's blue). The 4.5:1 rule is enforced for brand and user colours (`contrast.ts`), not for the built-in themes.
+- A brand colour replaces the primary and the active menu background in Classic, Light and Green; Dark keeps its own primary (light-on-dark).
+- Fonts: Inter (variable, latin + latin-ext) and Noto Sans Bengali (400/500/600/700) are bundled in `frontend/public/fonts/` (SIL OFL). JetBrains Mono is listed
+  in `--font-mono` but not bundled yet; the stack falls back to Consolas / system monospace until a screen needs codes (SKU, OID).
+- The mockup's `#login` screen is the Keycloak `spectrum` theme (0.3), so the React app has no login page: signed-out visitors are redirected to Keycloak.
+
 ## Layout rules
 
 - **Shell:** fixed left sidebar (grouped menu, filtered by permission), **theme switcher pinned at the bottom of

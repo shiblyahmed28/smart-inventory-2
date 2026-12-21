@@ -1,0 +1,161 @@
+{
+  "app": "Smart Inventory",
+  "logoMark": "SI",
+  "home": "Home",
+  "loading": "Loading…",
+  "retry": "Try again",
+  "close": "Close",
+  "cancel": "Cancel",
+  "save": "Save",
+  "reset": "Reset",
+  "shell": {
+    "mainNavigation": "Main navigation",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "organization": "Organization",
+    "organizationPlaceholder": "No organization yet",
+    "switchOrganization": "Switch organization",
+    "searchPlaceholder": "Search items, OID, documents, locations…",
+    "search": "Search",
+    "notifications": "Notifications",
+    "language": "Language",
+    "user": "Signed-in user",
+    "userNote": "Access is set up in a later phase",
+    "signOut": "Sign out",
+    "skipToContent": "Skip to content",
+    "profile": "My profile",
+    "preferences": "Preferences",
+    "mySessions": "My sessions",
+    "myLogins": "My sign-ins"
+  },
+  "theme": {
+    "label": "Theme",
+    "customize": "Customize colours…",
+    "classic": "Classic",
+    "light": "Light",
+    "dark": "Dark",
+    "green": "Green"
+  },
+  "customize": {
+    "title": "Customize colours",
+    "primary": "Primary colour",
+    "hint": "The colour must have a contrast of at least 4.5:1 against white, so text stays readable.",
+    "invalid": "This colour is too light or not valid (contrast {{ratio}}:1, needs 4.5:1).",
+    "ratio": "Contrast against white: {{ratio}}:1",
+    "reset": "Use theme colour"
+  },
+  "lang": {
+    "en": "EN",
+    "bn": "বাং",
+    "switchTo": "Switch language"
+  },
+  "auth": {
+    "redirecting": "Taking you to sign in…",
+    "completing": "Completing sign in…",
+    "failedTitle": "Sign in did not complete",
+    "failedText": "Something went wrong while signing you in. Please try again.",
+    "signInAgain": "Sign in again",
+    "sessionEnded": "Your session ended. Please sign in again."
+  },
+  "placeholder": {
+    "title": "Coming soon",
+    "text": "This screen is built in a later phase of the project."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for does not exist or was moved.",
+    "back": "Back to the dashboard"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "text": "An unexpected error occurred. You can try again or go back to the dashboard."
+  },
+  "create": "Create",
+  "edit": "Edit",
+  "confirm": "Confirm",
+  "deactivate": "Deactivate",
+  "reactivate": "Reactivate",
+  "active": "Active",
+  "inactive": "Inactive",
+  "yes": "Yes",
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "warning": "Warning",
+    "danger": "Problem",
+    "info": "Info"
+  },
+  "table": {
+    "search": "Search…",
+    "resetFilters": "Reset filters",
+    "columns": "Columns",
+    "total": "{{count}} rows",
+    "errorTitle": "Could not load the list",
+    "errorText": "The server did not answer. Check your connection and try again.",
+    "loadMore": "Load more",
+    "perPage": "{{size}} / page"
+  },
+  "form": {
+    "required": "This field is required.",
+    "email": "Enter a valid e-mail address.",
+    "hex": "Use a colour like #1F4E79.",
+    "contrast": "Too light: the contrast against white must be at least {{min}}:1."
+  },
+  "confirmDangerous": {
+    "prompt": "Type {{word}} to confirm."
+  },
+  "unitSelect": {
+    "placeholder": "Choose a unit"
+  },
+  "forbidden": {
+    "title": "You are not allowed to open this page",
+    "text": "Your role does not include this screen. Ask an administrator if you need access."
+  },
+  "no": "No",
+  "picker": {
+    "none": "Nothing found",
+    "error": "Could not search. Try again."
+  },
+  "itemPicker": {
+    "placeholder": "Search SKU, name or old code"
+  },
+  "supplierPicker": {
+    "placeholder": "Search supplier"
+  },
+  "partyPicker": {
+    "placeholder": "Search receiver or customer"
+  },
+  "userPicker": {
+    "placeholder": "Search user"
+  },
+  "employeePicker": {
+    "placeholder": "Search employee"
+  },
+  "warehousePicker": {
+    "placeholder": "Choose a warehouse",
+    "none": "No warehouse in your scope",
+    "error": "Could not load the warehouses."
+  },
+  "locationTreeSelect": {
+    "placeholder": "Choose a location",
+    "none": "No locations",
+    "error": "Could not load the locations."
+  },
+  "qtyInput": {
+    "ftInHint": "Feet and inches, e.g. 712'-6\", 712-6 or 712.5",
+    "qty": "Quantity",
+    "uom": "Unit",
+    "base": "= {{qty}} {{uom}}"
+  },
+  "search": {
+    "none": "Nothing found",
+    "error": "The search failed",
+    "types": {
+      "items": "Items",
+      "units": "Units",
+      "lots": "Lots",
+      "documents": "Documents",
+      "locations": "Locations"
+    }
+  }
+}

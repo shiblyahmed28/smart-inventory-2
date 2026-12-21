@@ -30,20 +30,24 @@ smart-inventory/
 ├── .claude/ commands/ agents/ settings.json       .github/ .kilocode/ .agent/  (one-line pointers to AGENTS.md)
 ├── deploy/
 │   ├── nginx/          dev.conf, prod.conf, security headers
-│   ├── keycloak/       realm-export.json (no secrets), themes/spectrum, providers/ (pinned jars + SHA256)
+│   ├── keycloak/       Dockerfile (built in 0.3), realm-export.json (no secrets; `${...}` placeholders), themes/spectrum, providers/ (pinned jar + SHA256SUMS)
 │   └── scripts/        backup.sh, restore.sh, smoke.sh, offline-bundle.sh
 ├── backend/
 │   ├── config/         settings/base.py dev.py test.py prod.py · urls.py · celery.py · asgi/wsgi
 │   ├── core/           PLATFORM apps (reusable by other Spectrum products)
-│   │   ├── common/          base models (UUIDv7, timestamps, OrgOwned, SoftDelete, Versioned), API conventions,
+│   │   ├── common/          (0.5 added tasks.py = BaseTask + purge task, seeding.py + the `seed_demo` command; built in 0.2: models.py, idempotency.py, events.py, crypto.py, adapters.py, middleware.py,
+│   │   │                    logging.py, exceptions.py, api/{exceptions,pagination,filters,fields,permissions,health}.py)
+│   │   │                    base models (UUIDv7, timestamps, OrgOwned, SoftDelete, Versioned), API conventions,
 │   │   │                    error envelope, pagination, idempotency, events bus, encryption, adapters base, seed framework
-│   │   ├── organizations/   Organization, OrgUnit, CostCentre, FiscalYear, Membership, branding
-│   │   ├── accounts/        User (keycloak_sub), Profile, Employee, Preferences; adapters/keycloak_admin
+│   │   ├── organizations/   Organization, OrgUnit, CostCentre, FiscalYear, Membership, branding (built in 1.1: models, services, selectors, context.py, permissions.py, api/, seed.py)
+│   │   ├── accounts/        User (keycloak_sub), Profile, Employee, Preferences; adapters/keycloak_admin (built in 0.5: mock + http); seed.py = demo users
+│   │   │                    (built in 0.3: models.py User, authentication.py JWT, services.py JIT provisioning, selectors.py,
+│   │   │                    api/ /me/, tests/ jwt_helpers + fixtures used by every later test)
 │   │   ├── rbac/            Permission registry, Role, RoleAssignment(scope), effective_scope()
-│   │   ├── audit/           AuditLog (append-only), LoginEvent, ApiSession, force logout
-│   │   ├── files/           Attachment, signed URLs
-│   │   ├── settings_registry/ SettingDefinition/Value, FeatureFlag, NumberSeries, Terminology
-│   │   └── notifications/   EventType, Rule, Template, Notification, Delivery, EmailConfiguration; adapters/email, sms
+│   │   ├── audit/           AuditLog (append-only), LoginEvent, ApiSession, force logout (built in 2.1: services/, selectors.py, adapters/keycloak_events, tasks.py, api/)
+│   │   ├── files/           Attachment, signed URLs (built in 2.1: owners.py = owner-type registry, sniff.py, adapters/storage: local + mock)
+│   │   ├── settings_registry/ SettingDefinition/Value, FeatureFlag, NumberSeries, Terminology (built in 2.2: registry.py, `<app>/settings_defs.py`, selectors.get, services.next_number, api/)
+│   │   └── notifications/   EventType, Rule, Template, Notification, Delivery, EmailConfiguration; adapters/email, sms (built in 2.3: registry.py + `<app>/events.py`, sandbox.py, adapters/email: smtp + mock, tasks.py)
 │   ├── apps/           BUSINESS apps
 │   │   ├── masterdata/ warehouses/ imports/ inventory/ identification/ analytics/ workflow/
 │   │   ├── procurement/ outbound/ warehouse_ops/ integration/ printing/ profiles/ ai/ hardware/
@@ -52,12 +56,15 @@ smart-inventory/
     ├── public/         manifest.webmanifest, icons, fonts/ (Noto Sans Bengali, Inter — bundled)
     ├── e2e/            Playwright specs
     └── src/
-        ├── api/        generated OpenAPI types + client (token, org header, language, idempotency key)
-        ├── auth/       OIDC PKCE, token refresh, useCan()
-        ├── theme/      classic / light / dark / green tokens from docs/mockup/README.md, brand override, contrast check
-        ├── i18n/       en/*.json, bn/*.json, terminology overlay
-        ├── layouts/    AppShell (sidebar, header, theme switcher at sidebar bottom, org switcher)
-        ├── routes/     router, guards, lazy routes
+        ├── api/        client.ts (token, language, org header, idempotency key), errors.ts (envelope), queryClient.ts, me.ts   [built in 0.4]
+        │               FUTURE(0.5+): generated OpenAPI types
+        ├── auth/       oidc.ts (PKCE, tokens in memory), AuthProvider, RequireAuth, useCan() stub            [built in 0.4]
+        ├── theme/      tokens.ts (4 themes), antd.ts, ThemeProvider, contrast.ts, fonts.css                  [built in 0.4]
+        ├── prefs/      guarded localStorage (theme, language, brand colour)                                   [built in 0.4]
+        ├── i18n/       en|bn/{common,menu,errors,organizations,accounts,rbac,audit,settings,notifications}.json, digits.ts (Bangla digits, lakh/crore); `pnpm i18n:check` = key parity  [built in 0.4]
+        │               the organization's terminology overlay is merged in by `features/settings_registry/TerminologyOverlay.tsx`  [built in 2.4]
+        ├── layouts/    AppShell, nav.ts, icons.tsx, ThemeSwitcher, LanguageToggle, shell.css (mockup structure)  [built in 0.4]
+        ├── routes/     router.tsx (lazy routes), DashboardPage, PlaceholderPage, NotFoundPage, ErrorPage, SignInCallback  [built in 0.4]
         ├── components/ DataTable, FilterBar, ColumnChooser, QtyInput, MoneyText, ItemPicker, PartyPicker,
         │               WarehousePicker, LocationTreeSelect, StatusTag, DocumentHeader, ApprovalTimeline,
         │               AttachmentList, AuditTrail, ScanInput, CameraScanner, PrintButton, ExportButton
@@ -91,13 +98,13 @@ smart-inventory/
 | Audit + files | `core/audit`, `core/files` | `features/audit` | rbac | `modules/audit.md` |
 | Settings | `core/settings_registry` | `features/settings_registry` | rbac | `modules/settings_registry.md` |
 | Notifications | `core/notifications` | `features/notifications` | settings_registry, rbac | `modules/notifications.md` |
-| Master data | `apps/masterdata` | `features/masterdata` | core | `modules/masterdata.md` |
-| Warehouses | `apps/warehouses` | `features/warehouses` | masterdata, rbac | `modules/warehouses.md` |
-| Imports | `apps/imports` | `features/imports` | masterdata, warehouses | `modules/integration.md` |
+| Master data | `apps/masterdata` | `features/masterdata` | core | `modules/masterdata.md` (backend built in 3.1–3.3: units, conversions, categories, item types, brands, manufacturers, items, SKU, custom fields, search, suppliers, receiver parties; screens, pickers and the setup checklist in 3.4) |
+| Warehouses | `apps/warehouses` | `features/warehouses` | masterdata, rbac | `modules/warehouses.md` (backend built in 4.1–4.2: warehouses, location levels, location tree, capacity checks, `can_post_to`, warehouse scope, team, item policies and type rules; screens built in 4.3: `features/warehouses`) |
+| Imports | `apps/imports` | `features/imports` | masterdata, warehouses | `modules/integration.md` (built in 3.5: Excel import / export for master data; warehouses and locations added in 4.2) |
 | Inventory | `apps/inventory` | `features/inventory` | masterdata, warehouses | `modules/inventory.md` |
 | Identification | `apps/identification` | `features/identification` | inventory | `modules/identification.md` |
 | Analytics | `apps/analytics` | `features/analytics` | inventory | `modules/analytics.md` |
-| Workflow | `apps/workflow` | `features/workflow` | inventory, rbac | `modules/workflow.md` |
+| Workflow | `apps/workflow` | `features/workflow` | rbac, masterdata, warehouses (document apps register with it, D-080) | `modules/workflow.md` |
 | Procurement | `apps/procurement` | `features/procurement` | workflow, inventory | `modules/procurement.md` |
 | Outbound | `apps/outbound` | `features/outbound` | workflow, inventory | `modules/outbound.md` |
 | Warehouse ops | `apps/warehouse_ops` | `features/warehouse_ops` | workflow, inventory | `modules/warehouse_ops.md` |

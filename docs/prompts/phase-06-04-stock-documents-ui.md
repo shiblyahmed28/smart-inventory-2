@@ -17,7 +17,7 @@ Smart Inventory is a self-hosted, ledger-driven inventory and warehouse system (
 ## Task
 1. Document form pattern like `theme.html#issue`: header fields, scan box placeholder (wired in 7.2), editable lines grid with `ItemPicker`, location select, lot/unit capture, `QtyInput` with available and base quantity, totals, Save draft / Post; Idempotency-Key per submit; returnable warning text.
 2. List and detail pages for each document; detail shows lines, movements, attachments, audit, Reverse.
-3. Warehouse detail gets a Stock tab.
+3. Warehouse detail gets a Stock tab (`FUTURE(6.4)` in `WarehouseDetailPage.tsx`) and the location capacity meter of `theme.html#warehouse`: how much of each location's capacity (quantity, weight, volume) is used, from `capacity_check` in `apps/warehouses/selectors.py` with the stock on hand (`FUTURE(6.4)` in `LocationsTab.tsx`). Add a vitest for the meter and a line to the TC-WH manual cases.
 4. Use `docs/mockup/theme.html` and the tokens in `docs/mockup/README.md` (Ant Design tokens from `frontend/src/theme/`). Add no new colours, fonts or UI libraries. Every new string gets `en` and `bn` keys; every page has loading, empty and error states and works at 360 px.
 
 **Do not touch:** transfers (6.6); printing templates (13.3) — use a simple print view now.

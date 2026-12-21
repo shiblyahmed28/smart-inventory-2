@@ -1,0 +1,84 @@
+{
+  "log": {
+    "title": "অডিট লগ",
+    "note": "কে কী পরিবর্তন করেছেন, নতুনগুলো আগে।",
+    "when": "কখন",
+    "action": "কাজ",
+    "record": "রেকর্ড",
+    "changes": "পরিবর্তন",
+    "by": "কোথা থেকে",
+    "system": "সিস্টেম",
+    "before": "আগে",
+    "after": "পরে",
+    "actionFilter": "কাজ, যেমন accounts.user.updated",
+    "emptyTitle": "কোনো এন্ট্রি নেই",
+    "emptyText": "এই ফিল্টারের সঙ্গে কিছু মেলেনি।",
+    "type": {
+      "organizations_organization": "প্রতিষ্ঠান",
+      "organizations_orgunit": "সাংগঠনিক ইউনিট",
+      "organizations_costcentre": "ব্যয় কেন্দ্র",
+      "organizations_fiscalyear": "অর্থবছর",
+      "organizations_organizationmembership": "সদস্যপদ",
+      "accounts_user": "ব্যবহারকারী",
+      "accounts_employee": "কর্মী",
+      "rbac_role": "ভূমিকা",
+      "rbac_roleassignment": "ভূমিকা প্রদান",
+      "audit_apisession": "সেশন",
+      "files_attachment": "সংযুক্তি",
+      "settings_registry_settingvalue": "সেটিং",
+      "settings_registry_featureflag": "মডিউল",
+      "settings_registry_terminologyoverride": "পরিভাষা",
+      "settings_registry_numberseries": "নম্বর সিরিজ",
+      "notifications_notificationrule": "বিজ্ঞপ্তির নিয়ম",
+      "notifications_notificationtemplate": "বিজ্ঞপ্তির লেখা",
+      "notifications_emailconfiguration": "ইমেইল সেটিংস"
+    }
+  },
+  "trail": {
+    "title": "ইতিহাস",
+    "empty": "এখনও কিছু নথিভুক্ত হয়নি"
+  },
+  "sessions": {
+    "title": "সেশন",
+    "note": "এখন কারা সাইন ইন করে আছেন। জোর করে লগআউট করলে সেশনটি তখনই শেষ হয়।",
+    "mineTitle": "আমার সেশন",
+    "mineNote": "আপনার অ্যাকাউন্ট কোথায় সাইন ইন করা আছে। অচেনা সেশন থাকলে শেষ করুন।",
+    "caption": "চালু সেশন",
+    "user": "ব্যবহারকারী",
+    "lastSeen": "সর্বশেষ সক্রিয়",
+    "started": "সাইন ইন",
+    "ip": "আইপি ঠিকানা",
+    "device": "ডিভাইস",
+    "end": "সেশন শেষ করুন",
+    "forceLogout": "জোর করে লগআউট",
+    "endTitle": "এই সেশনটি শেষ করবেন?",
+    "endText": "ওই ব্রাউজারে আবার সাইন ইন করতে হবে। এটি যদি এই ব্রাউজারই হয়, আপনি সাইন আউট হয়ে যাবেন।",
+    "forceTitle": "এই ব্যক্তিকে আবার সাইন ইন করাবেন?",
+    "forceText": "তাঁর সেশন এখনই শেষ হবে এবং ওই ব্রাউজারের অসংরক্ষিত কাজ হারিয়ে যাবে।",
+    "emptyTitle": "কোনো চালু সেশন নেই",
+    "emptyText": "অ্যাপ্লিকেশন ব্যবহার করলে সেশনটি এখানে দেখা যাবে।"
+  },
+  "logins": {
+    "title": "সাইন-ইনের ইতিহাস",
+    "note": "সাইন-ইন, ব্যর্থ চেষ্টা ও সাইন-আউট। প্রতি পাঁচ মিনিটে হালনাগাদ হয়।",
+    "mineTitle": "আমার সাইন-ইন",
+    "mineNote": "আপনার নিজের অ্যাকাউন্টের ইতিহাস। প্রতি পাঁচ মিনিটে হালনাগাদ হয়।",
+    "caption": "সাইন-ইনের ঘটনা",
+    "what": "ঘটনা",
+    "place": "স্থান",
+    "emptyTitle": "কোনো সাইন-ইন নথিভুক্ত নেই",
+    "emptyText": "নতুন ঘটনা পাঁচ মিনিটের মধ্যে দেখা যাবে।",
+    "event": {
+      "LOGIN": "সাইন ইন করেছেন",
+      "LOGIN_ERROR": "ব্যর্থ চেষ্টা",
+      "LOGOUT": "সাইন আউট করেছেন"
+    }
+  },
+  "attachments": {
+    "title": "সংযুক্তি",
+    "upload": "ফাইল সংযুক্ত করুন",
+    "download": "ডাউনলোড",
+    "empty": "কোনো ফাইল সংযুক্ত নেই",
+    "errorTitle": "সংযুক্তিগুলো লোড করা যায়নি"
+  }
+}

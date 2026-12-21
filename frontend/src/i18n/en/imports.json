@@ -1,0 +1,91 @@
+{
+  "title": "Excel import / export",
+  "note": "Load master data from an Excel file, or take the current data out in the same format. Every file is checked first; nothing is saved until you confirm.",
+  "loadError": "The import screen could not be loaded.",
+  "noEntities": "There is no kind of data you may import.",
+  "row": "Row",
+  "problems": "Problems",
+  "wizard": {
+    "title": "New import",
+    "kind": "What do you want to import?",
+    "kindPlaceholder": "Choose the kind of data",
+    "mode": "If some rows are wrong",
+    "template": "Download the Excel template",
+    "export": "Export the current data",
+    "drop": "Drop an Excel (.xlsx) or CSV file here, or click to choose",
+    "limits": "Up to 20,000 rows and 10 MB. Header names may be in English or Bangla.",
+    "check": "Upload and check"
+  },
+  "steps": {
+    "upload": "Upload",
+    "preview": "Check the preview",
+    "commit": "Import"
+  },
+  "mode": {
+    "ALL_OR_NOTHING": "Import nothing",
+    "PER_ROW": "Import the good rows"
+  },
+  "modeHint": {
+    "ALL_OR_NOTHING": "The file is imported only when every row is right.",
+    "PER_ROW": "Rows without problems are imported; the others are listed so you can fix and upload them again."
+  },
+  "status": {
+    "UPLOADED": "Uploaded",
+    "VALIDATING": "Checking",
+    "VALIDATED": "Checked",
+    "COMMITTING": "Importing",
+    "COMPLETED": "Imported",
+    "FAILED": "Failed",
+    "DISCARDED": "Discarded"
+  },
+  "outcome": {
+    "title": "Result",
+    "PENDING": "Waiting",
+    "CREATE": "New",
+    "UPDATE": "Changed",
+    "UNCHANGED": "No change",
+    "ERROR": "Error"
+  },
+  "busy": {
+    "validating": "Checking the file. Nothing is saved yet.",
+    "committing": "Importing. You can leave this page; the import continues."
+  },
+  "count": {
+    "rows": "Rows",
+    "create": "New",
+    "update": "Changed",
+    "unchanged": "No change",
+    "error": "Errors"
+  },
+  "checked": "The check is done and nothing was saved. Review the rows, then import.",
+  "blocked": "Some rows have errors and the whole file is set to import nothing. Download the error file, fix the rows and upload again.",
+  "done": "The import is finished.",
+  "failed": "The import failed and nothing was saved.",
+  "discarded": "This check was discarded.",
+  "filter": {
+    "label": "Show rows",
+    "all": "All",
+    "errors": "Errors"
+  },
+  "rows": {
+    "empty": "No rows to show.",
+    "caption": "Rows of the file"
+  },
+  "commit": "Import now",
+  "discard": "Discard",
+  "another": "Start another import",
+  "errorFile": "Download the error file",
+  "history": {
+    "title": "Earlier imports",
+    "when": "When",
+    "kind": "Kind",
+    "file": "File",
+    "status": "Status",
+    "result": "Result",
+    "counts": "{{c}} new, {{u}} changed, {{e}} errors",
+    "by": "By",
+    "open": "Open",
+    "empty": "No imports yet.",
+    "emptyText": "Imports you run appear here."
+  }
+}

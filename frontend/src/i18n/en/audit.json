@@ -1,0 +1,84 @@
+{
+  "log": {
+    "title": "Audit log",
+    "note": "Who changed what, newest first.",
+    "when": "When",
+    "action": "Action",
+    "record": "Record",
+    "changes": "Changes",
+    "by": "From",
+    "system": "System",
+    "before": "before",
+    "after": "after",
+    "actionFilter": "Action, e.g. accounts.user.updated",
+    "emptyTitle": "No entries",
+    "emptyText": "Nothing matches these filters.",
+    "type": {
+      "organizations_organization": "Organization",
+      "organizations_orgunit": "Organization unit",
+      "organizations_costcentre": "Cost centre",
+      "organizations_fiscalyear": "Fiscal year",
+      "organizations_organizationmembership": "Membership",
+      "accounts_user": "User",
+      "accounts_employee": "Employee",
+      "rbac_role": "Role",
+      "rbac_roleassignment": "Role assignment",
+      "audit_apisession": "Session",
+      "files_attachment": "Attachment",
+      "settings_registry_settingvalue": "Setting",
+      "settings_registry_featureflag": "Module",
+      "settings_registry_terminologyoverride": "Terminology",
+      "settings_registry_numberseries": "Number series",
+      "notifications_notificationrule": "Notification rule",
+      "notifications_notificationtemplate": "Notification wording",
+      "notifications_emailconfiguration": "E-mail settings"
+    }
+  },
+  "trail": {
+    "title": "History",
+    "empty": "Nothing recorded yet"
+  },
+  "sessions": {
+    "title": "Sessions",
+    "note": "Who is signed in now. Force logout ends the session at once.",
+    "mineTitle": "My sessions",
+    "mineNote": "Where your account is signed in. End a session you do not recognise.",
+    "caption": "Open sessions",
+    "user": "User",
+    "lastSeen": "Last active",
+    "started": "Signed in",
+    "ip": "IP address",
+    "device": "Device",
+    "end": "End session",
+    "forceLogout": "Force logout",
+    "endTitle": "End this session?",
+    "endText": "That browser will have to sign in again. If it is this browser, you will be signed out.",
+    "forceTitle": "Force this person to sign in again?",
+    "forceText": "Their session ends now and unsaved work in that browser is lost.",
+    "emptyTitle": "No open sessions",
+    "emptyText": "A session appears here once it has used the application."
+  },
+  "logins": {
+    "title": "Sign-in history",
+    "note": "Sign-ins, failed attempts and sign-outs. Updated every five minutes.",
+    "mineTitle": "My sign-ins",
+    "mineNote": "The history of your own account. Updated every five minutes.",
+    "caption": "Sign-in events",
+    "what": "Event",
+    "place": "Place",
+    "emptyTitle": "No sign-ins recorded",
+    "emptyText": "New events appear within five minutes.",
+    "event": {
+      "LOGIN": "Signed in",
+      "LOGIN_ERROR": "Failed attempt",
+      "LOGOUT": "Signed out"
+    }
+  },
+  "attachments": {
+    "title": "Attachments",
+    "upload": "Attach a file",
+    "download": "Download",
+    "empty": "No files attached",
+    "errorTitle": "The attachments could not be loaded"
+  }
+}

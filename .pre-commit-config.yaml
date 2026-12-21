@@ -1,0 +1,32 @@
+# Install once: `pre-commit install` (needs uv for the Python hooks and pnpm for the frontend hooks, as `make check` does).
+# The hooks run the same commands as `make check`, on the files you commit.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.24.2
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff (backend)
+        entry: bash -c 'cd backend && uv run ruff check --fix "${@/#backend\//}"' --
+        language: system
+        files: ^backend/.*\.py$
+        exclude: /migrations/  # never edit an existing migration (AGENTS.md)
+      - id: black
+        name: black (backend)
+        entry: bash -c 'cd backend && uv run black "${@/#backend\//}"' --
+        language: system
+        files: ^backend/.*\.py$
+        exclude: /migrations/  # never edit an existing migration (AGENTS.md)
+      - id: prettier
+        name: prettier (frontend)
+        entry: bash -c 'cd frontend && pnpm exec prettier --write --ignore-unknown "${@/#frontend\//}"' --
+        language: system
+        files: ^frontend/(src|e2e|scripts)/|^frontend/[^/]+\.(ts|js|json|html)$
+        exclude: ^frontend/pnpm-lock\.yaml$
+      - id: eslint
+        name: eslint (frontend)
+        entry: bash -c 'cd frontend && pnpm exec eslint --max-warnings 0 "${@/#frontend\//}"' --
+        language: system
+        files: ^frontend/(src|e2e)/.*\.(ts|tsx)$|^frontend/[^/]+\.(ts|js)$

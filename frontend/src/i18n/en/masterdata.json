@@ -1,0 +1,353 @@
+{
+  "code": "Code",
+  "name": "Name",
+  "status": "Status",
+  "nameEn": "Name (English)",
+  "nameBn": "Name (Bangla)",
+  "searchCodeName": "Search code or name…",
+  "codeHint": "Letters, digits and dashes. It cannot be changed later.",
+  "codeFixed": "The code cannot be changed after it is created.",
+  "country": "Country",
+  "tracking": "Tracking mode",
+  "trackingHint": "Bulk counts a quantity; lot also tracks batches and expiry; serialized tracks each unit.",
+  "trackingModes": {
+    "BULK": "Bulk",
+    "LOT": "Lot / batch",
+    "SERIALIZED": "Serialized"
+  },
+  "returnable": "Returnable",
+  "skuPrefix": "SKU prefix",
+  "skuPrefixHint": "New SKUs start with this prefix (for example PAP-00001). Leave empty to use the setting default.",
+  "defaultUom": "Default unit",
+  "defaultCategory": "Default category",
+  "choose": "Choose…",
+  "showInactive": "Show inactive",
+  "phone": "Phone",
+  "email": "E-mail",
+  "address": "Address",
+  "units": {
+    "tab": "Units",
+    "title": "Units of measure",
+    "note": "The units every item is counted, bought and issued in.",
+    "new": "New unit",
+    "edit": "Edit unit",
+    "emptyTitle": "No units yet",
+    "emptyText": "Add the units your items use, such as PCS, KG or BOX.",
+    "symbol": "Symbol",
+    "class": "Class",
+    "classHint": "Units convert only inside one class (kilograms to grams, not to pieces).",
+    "classFixed": "The class cannot be changed after it is created.",
+    "decimals": "Allows decimals",
+    "decimalsHint": "Off for things counted whole (pieces); on for weights and lengths.",
+    "format": "Written as",
+    "formatHint": "Feet and inches is only for a length unit counted in feet that allows decimals. The stored number is always decimal.",
+    "formats": {
+      "decimal": "Decimal number",
+      "ft-in": "Feet and inches (712′-6″)"
+    },
+    "classes": {
+      "COUNT": "Count",
+      "WEIGHT": "Weight",
+      "LENGTH": "Length",
+      "VOLUME": "Volume",
+      "AREA": "Area",
+      "TIME": "Time",
+      "OTHER": "Other"
+    }
+  },
+  "conversions": {
+    "tab": "Conversions",
+    "title": "Unit conversions",
+    "note": "Rules like 1 BOX = 12 PCS. A rule for one item is added on that item's page.",
+    "new": "New conversion",
+    "edit": "Edit conversion",
+    "rule": "Rule",
+    "scope": "Applies to",
+    "oneItem": "One item",
+    "everyItem": "Every item",
+    "from": "From unit",
+    "to": "To unit",
+    "factor": "Factor",
+    "factorHint": "How many “to” units make one “from” unit.",
+    "positive": "Enter a number above zero.",
+    "unitsFixed": "The units cannot be changed; make a new rule instead.",
+    "emptyTitle": "No conversions yet",
+    "emptyText": "Add a rule such as 1 BOX = 12 PCS."
+  },
+  "categories": {
+    "title": "Categories",
+    "note": "The tree items are grouped under. Drag a category to move it.",
+    "addRoot": "New top-level category",
+    "addChild": "New sub-category",
+    "dragHint": "Drag onto a category to make it a child, or between two to make it a sibling. Use “Move” on a phone.",
+    "errorTitle": "Could not load the categories",
+    "errorText": "The server did not answer. Check your connection and try again.",
+    "emptyTitle": "No categories yet",
+    "emptyText": "Add the first top-level category.",
+    "pickTitle": "Choose a category",
+    "pickText": "Select one in the tree to see its details.",
+    "depth": "Level",
+    "move": "Move",
+    "parent": "Parent category",
+    "moveNote": "Leave empty to make it a top-level category. A category cannot move under itself.",
+    "dialog": {
+      "create": "New category",
+      "edit": "Edit category",
+      "move": "Move category"
+    }
+  },
+  "itemTypes": {
+    "title": "Item types",
+    "note": "What kind of thing an item is. The type supplies defaults for a new item.",
+    "new": "New item type",
+    "edit": "Edit item type",
+    "emptyTitle": "No item types yet",
+    "emptyText": "Add types such as Consumable or Asset."
+  },
+  "brands": {
+    "title": "Brands",
+    "note": "Brands items can be filtered by.",
+    "new": "New brand",
+    "edit": "Edit brand",
+    "emptyTitle": "No brands yet",
+    "emptyText": "Add the first brand."
+  },
+  "manufacturers": {
+    "title": "Manufacturers",
+    "note": "Who makes the items.",
+    "new": "New manufacturer",
+    "edit": "Edit manufacturer",
+    "emptyTitle": "No manufacturers yet",
+    "emptyText": "Add the first manufacturer."
+  },
+  "suppliers": {
+    "title": "Suppliers",
+    "note": "Who you buy from. Bank accounts are not kept here.",
+    "new": "New supplier",
+    "edit": "Edit supplier",
+    "emptyTitle": "No suppliers yet",
+    "emptyText": "Add the first supplier.",
+    "contact": "Contact person",
+    "mobile": "Mobile",
+    "tin": "TIN",
+    "bin": "BIN",
+    "rating": "Rating",
+    "ratingHint": "A manual score from 1 (poor) to 5 (excellent)."
+  },
+  "parties": {
+    "title": "Receivers and customers",
+    "note": "People, units and outside parties that can receive stock.",
+    "new": "New party",
+    "edit": "Edit party",
+    "search": "Search name, phone or e-mail…",
+    "emptyTitle": "No parties yet",
+    "emptyText": "Add a customer, contractor or other receiver.",
+    "type": "Type",
+    "linked": "Linked",
+    "typeFixed": "The type cannot be changed.",
+    "user": "User",
+    "employee": "Employee",
+    "unit": "Unit",
+    "unitHint": "Optional. Pick the department or site this party stands for.",
+    "unitNote": "Departments and offices can be linked to a unit or stand on their own.",
+    "linkedNote": "Name, phone and e-mail come from the linked record and change with it.",
+    "notes": "Notes",
+    "types": {
+      "USER": "User",
+      "EMPLOYEE": "Employee",
+      "DEPARTMENT": "Department",
+      "OFFICE": "Office / site",
+      "EXTERNAL_PERSON": "Outside person",
+      "CONTRACTOR": "Contractor",
+      "ORGANIZATION": "Organization",
+      "CUSTOMER": "Customer",
+      "OTHER": "Other"
+    }
+  },
+  "items": {
+    "title": "Items",
+    "note": "Every item and SKU. Search by SKU, name in English or Bangla, or the old code.",
+    "new": "New item",
+    "edit": "Edit item",
+    "search": "Search SKU, name or old code…",
+    "emptyTitle": "No items found",
+    "emptyText": "Add the first item, or change the filters.",
+    "sku": "SKU",
+    "category": "Category",
+    "itemType": "Item type",
+    "brand": "Brand",
+    "manufacturer": "Manufacturer",
+    "baseUom": "Base unit",
+    "purchaseUom": "Purchase unit",
+    "issueUom": "Issue unit",
+    "legacyCode": "Old code",
+    "legacyHint": "The code from the old system or catalogue, if there is one.",
+    "hsCode": "HS code",
+    "description": "Description",
+    "shelfLife": "Shelf life (days)",
+    "standardCost": "Standard cost",
+    "costHint": "Used only as a guide; stock value comes from real purchases.",
+    "formNote": "Fields marked with a star are required.",
+    "detailNote": "One item and everything held about it.",
+    "skuHint": "Leave empty to get the next number automatically.",
+    "skuFixed": "The SKU cannot be changed.",
+    "unitsSection": "Tracking and units",
+    "customFields": "Custom fields",
+    "baseHint": "Stock is counted in this unit.",
+    "unitHint": "Leave empty to use the base unit.",
+    "lockedHint": "locked after first movement",
+    "lockedNote": "Tracking mode and base unit cannot be changed because this item has stock movements.",
+    "loadErrorTitle": "Could not load the item",
+    "loadErrorText": "It may not exist, or the server did not answer.",
+    "tabs": {
+      "general": "General",
+      "uom": "Units",
+      "custom": "Custom fields",
+      "attachments": "Attachments",
+      "audit": "Audit",
+      "stock": "Stock",
+      "ledger": "Ledger"
+    },
+    "rulesTitle": "Conversions for this item",
+    "rulesNote": "These override the general rules for this item only.",
+    "addRule": "Add rule",
+    "rulesEmpty": "No item-specific rules",
+    "rulesError": "Could not load the rules",
+    "noFieldsTitle": "No custom fields",
+    "noFieldsText": "Add fields under Administration → Custom fields.",
+    "fieldsError": "Could not load the custom fields",
+    "trackingHint": "Bulk counts a quantity; lot also tracks batches and expiry; serialized tracks each unit.",
+    "import": "Import from Excel"
+  },
+  "customFields": {
+    "title": "Custom fields",
+    "note": "Extra fields your organization keeps on items and suppliers.",
+    "new": "New field",
+    "edit": "Edit field",
+    "search": "Search code or label…",
+    "emptyTitle": "No custom fields yet",
+    "emptyText": "Add a field, for example warranty months on items.",
+    "label": "Label",
+    "labelEn": "Label (English)",
+    "labelBn": "Label (Bangla)",
+    "entity": "Applies to",
+    "type": "Type",
+    "required": "Required",
+    "unique": "Unique",
+    "uniqueHint": "Must differ from every other record.",
+    "searchable": "Searchable",
+    "searchableHint": "Text values are found by the search box on the list.",
+    "order": "Order",
+    "fixed": "This cannot be changed after it is created.",
+    "codeHint": "Short name used by the system, such as warranty_months. It cannot be changed later.",
+    "itemType": "Only for item type",
+    "itemTypeHint": "Leave empty to apply to every item.",
+    "refEntity": "Refers to",
+    "choices": "Choices",
+    "choiceValue": "Value",
+    "addChoice": "Add choice",
+    "removeChoice": "Remove",
+    "entities": {
+      "ITEM": "Items",
+      "ITEM_TYPE": "Item types",
+      "SUPPLIER": "Suppliers",
+      "WAREHOUSE": "Warehouses",
+      "LOT": "Lots",
+      "UNIT": "Units (stock)"
+    },
+    "types": {
+      "TEXT": "Text",
+      "NUMBER": "Number",
+      "DATE": "Date",
+      "BOOL": "Yes / no",
+      "CHOICE": "One choice",
+      "MULTI": "Many choices",
+      "REF": "Reference"
+    },
+    "refs": {
+      "ITEM": "Item",
+      "CATEGORY": "Category",
+      "BRAND": "Brand",
+      "MANUFACTURER": "Manufacturer"
+    }
+  },
+  "setup": {
+    "title": "Setup checklist",
+    "note": "What to set up before the first stock comes in. Done marks come from your data.",
+    "progress": "{{done}} of {{total}} done",
+    "done": "Done",
+    "todo": "To do",
+    "restricted": "No access",
+    "checking": "Checking…",
+    "open": "Open",
+    "steps": {
+      "organization": {
+        "title": "Organization profile",
+        "text": "Legal name, logo, colours and language."
+      },
+      "fiscalYear": {
+        "title": "Fiscal year",
+        "text": "The year numbering and reports follow."
+      },
+      "email": {
+        "title": "E-mail sending",
+        "text": "Server details, then send a test message."
+      },
+      "uoms": {
+        "title": "Units of measure",
+        "text": "PCS, KG, BOX and the rules between them."
+      },
+      "categories": {
+        "title": "Categories",
+        "text": "The tree items are grouped under."
+      },
+      "itemTypes": {
+        "title": "Item types",
+        "text": "Defaults for tracking mode, unit and category."
+      },
+      "items": {
+        "title": "Items",
+        "text": "Add items by hand, or load many from an Excel file."
+      },
+      "warehouses": {
+        "title": "Warehouses",
+        "text": "Where the stock is kept. Add each store or depot."
+      },
+      "locations": {
+        "title": "Locations",
+        "text": "Racks and bins inside a warehouse."
+      },
+      "roles": {
+        "title": "Roles and assignments",
+        "text": "Who can do what, and in which warehouses."
+      },
+      "openingStock": {
+        "title": "Opening stock",
+        "text": "What is on the shelves today, posted as a transaction, by hand or from Excel."
+      }
+    }
+  },
+  "custodyDays": "Days it may be kept",
+  "custodyDaysHint": "For returnable items. Empty: the organization setting.",
+  "sortOrder": "Order",
+  "poolColor": "Colour",
+  "poolColorHint": "Optional, as #RRGGBB.",
+  "valueFactor": "Value factor",
+  "valueFactorHint": "Recorded only; it does not change valuation.",
+  "stockPools": {
+    "title": "Stock pools",
+    "note": "What stock is held for.",
+    "new": "New pool",
+    "edit": "Edit pool",
+    "emptyTitle": "No pools yet",
+    "emptyText": "Add the first pool."
+  },
+  "stockGrades": {
+    "title": "Stock grades",
+    "note": "The condition stock is in.",
+    "new": "New grade",
+    "edit": "Edit grade",
+    "emptyTitle": "No grades yet",
+    "emptyText": "Add the first grade."
+  }
+}

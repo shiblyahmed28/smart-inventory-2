@@ -1,0 +1,17 @@
+{
+  "unknown": "Something went wrong. Please try again.",
+  "network": "Cannot reach the server. Check your connection.",
+  "not_authenticated": "Your session has ended. Please sign in again.",
+  "permission_denied": "You do not have permission to do this.",
+  "not_found": "Not found.",
+  "validation_error": "Some information is not valid.",
+  "conflict": "This conflicts with the current state. Reload and try again.",
+  "idempotency_conflict": "This request was already used with different data. Reload and try again.",
+  "invalid_state": "This action is not allowed in the current status.",
+  "precondition_failed": "Someone else changed this record. Reload and try again.",
+  "insufficient_stock": "Not enough stock available.",
+  "rate_limited": "Too many requests. Please wait and try again.",
+  "service_unavailable": "A required service is temporarily unavailable. Try again shortly.",
+  "server_error": "Something went wrong on our side.",
+  "title": "Request failed"
+}

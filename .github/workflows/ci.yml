@@ -1,0 +1,55 @@
+name: CI
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Lint, types, import contracts
+        working-directory: backend
+        run: uv sync --frozen && uv run ruff check . && uv run black --check . && uv run mypy . && uv run lint-imports
+      - name: Tests (in the compose backend image, against compose postgres, redis and mailpit, like `make test`)
+        run: |
+          printf 'POSTGRES_USER=ci\nPOSTGRES_PASSWORD=ci-password\nKC_DB_PASSWORD=ci-password\nKC_BOOTSTRAP_ADMIN_USERNAME=ci\nKC_BOOTSTRAP_ADMIN_PASSWORD=ci-password\nKEYCLOAK_ADMIN_CLIENT_SECRET=ci-secret\n' > .env
+          docker compose --profile dev up -d --wait postgres redis mailpit
+          docker compose --profile dev run --rm --build -T backend pytest -m "not timing"
+          docker compose --profile dev run --rm -T backend pytest -m timing
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+      - run: npm i -g pnpm@12.29.0
+      - name: Frontend checks
+        working-directory: frontend
+        run: pnpm install --frozen-lockfile && pnpm lint && pnpm typecheck && pnpm i18n:check && pnpm test && pnpm build
+
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate compose file
+        run: |
+          printf 'POSTGRES_USER=ci\nPOSTGRES_PASSWORD=ci\nKC_DB_PASSWORD=ci\nKC_BOOTSTRAP_ADMIN_USERNAME=ci\nKC_BOOTSTRAP_ADMIN_PASSWORD=ci\nKEYCLOAK_ADMIN_CLIENT_SECRET=ci\n' > .env
+          docker compose --profile dev config -q
+
+  gitleaks:
+    runs-on: ubuntu-latest
+    permissions: # on a pull request the scan lists its commits
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

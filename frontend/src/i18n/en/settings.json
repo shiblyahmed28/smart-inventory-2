@@ -1,0 +1,84 @@
+{
+  "sections": {
+    "label": "Settings sections",
+    "general": "General",
+    "email": "E-mail",
+    "notifications": "Notifications",
+    "modules": "Modules",
+    "numbering": "Numbering",
+    "terminology": "Terminology"
+  },
+  "module": {
+    "org": "Organization",
+    "files": "Attachments"
+  },
+  "source": {
+    "ORGANIZATION": "This organization",
+    "SYSTEM": "Whole system"
+  },
+  "general": {
+    "title": "Master Settings",
+    "note": "A value set for this organization wins over the system value and the product default.",
+    "level": "Level to change",
+    "reset": "Reset to inherited",
+    "secretSaved": "Saved. Type to replace it.",
+    "secretEmpty": "Not set",
+    "empty": "There are no settings yet",
+    "errorTitle": "The settings could not be loaded",
+    "errorText": "Check your connection and try again.",
+    "setAt": {
+      "DEFAULT": "Product default",
+      "SYSTEM": "Set for the whole system",
+      "ORGANIZATION": "Set at Organization"
+    }
+  },
+  "modules": {
+    "title": "Modules",
+    "note": "A module that is off is hidden and its functions do not answer.",
+    "empty": "There are no modules",
+    "errorTitle": "The modules could not be loaded"
+  },
+  "numbering": {
+    "title": "Numbering",
+    "note": "How document numbers look, and when their counters start again.",
+    "add": "New series",
+    "editTitle": "Edit series",
+    "docType": "Document type",
+    "prefix": "Prefix",
+    "pattern": "Pattern",
+    "next": "Next number",
+    "patternHint": "Tokens: {PREFIX}, {FY}, {YYYY}, {YY}, {MM}, {DD}, {WH} (count per warehouse), and one {SEQ:6} or {####}.",
+    "emptyTitle": "No number series yet",
+    "emptyText": "A series is created when the first document of a type is numbered.",
+    "period": "Period",
+    "ever": "All time",
+    "warehouse": "Warehouse",
+    "reset": "Counter restarts",
+    "resets": {
+      "FISCAL_YEAR": "Every fiscal year",
+      "MONTH": "Every month",
+      "NEVER": "Never"
+    },
+    "digits": "Digits shown",
+    "digitKinds": {
+      "latin": "0-9",
+      "bangla": "Bangla"
+    },
+    "digitsHint": "Numbers are stored with 0-9; this only changes how they are shown and printed."
+  },
+  "terminology": {
+    "title": "Terminology",
+    "note": "Your organization's own words for labels in the application.",
+    "add": "Change a label",
+    "editTitle": "Edit wording",
+    "key": "Label",
+    "keyHint": "Pick a menu label, or type a key as namespace:path.",
+    "en": "English",
+    "bn": "Bangla",
+    "remove": "Remove",
+    "removeTitle": "Go back to the standard wording?",
+    "emptyTitle": "No labels changed",
+    "emptyText": "The application uses its standard wording.",
+    "errorTitle": "The terminology could not be loaded"
+  }
+}
